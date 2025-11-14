@@ -27,6 +27,18 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Set timeout for individual tests (30 seconds) -->
+                    <forkedProcessTimeoutInSeconds>180</forkedProcessTimeoutInSeconds>
+                    <!-- Timeout for individual test methods -->
+                    <systemPropertyVariables>
+                        <test.timeout>30000</test.timeout>
+                    </systemPropertyVariables>
+                    <!-- Exclude Docker-based tests by default, run only basic tests -->
+                    <excludes>
+                        <exclude>**/CredentialStoreRuntimeTestCase.java</exclude>
+                    </excludes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
@@ -140,10 +152,24 @@
         </dependency>
 
         <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>vault</artifactId>
+            <version>1.21.3</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
             <groupId>org.wildfly.core</groupId>
             <artifactId>wildfly-embedded</artifactId>
             <version>${version.org.wildfly.core}</version>
             <scope>test</scope>
+        </dependency>
+
+        <!-- https://mvnrepository.com/artifact/org.wildfly.security.hashicorp.vault/wildfly-elytron-hashicorp-vault -->
+        <dependency>
+            <groupId>org.wildfly.security.hashicorp.vault</groupId>
+            <artifactId>wildfly-elytron-hashicorp-vault</artifactId>
+            <version>0.1.1-Alpha</version>
         </dependency>
     </dependencies>
 </project>
