@@ -14,5 +14,57 @@
     <xs:element name="subsystem" type="subsystemType"/>
 
     <xs:complexType name="subsystemType">
+
+        <xs:element name="credential-store" type="credentialStoreType">
+            <xs:annotation>
+                <xs:documentation>
+                    The chat embedding models.
+                </xs:documentation>
+            </xs:annotation>
+        </xs:element>
+
+    </xs:complexType>
+
+    <xs:complexType name="credentialStoreType">
+        <xs:annotation>
+            <xs:documentation>
+                The embedding models.
+            </xs:documentation>
+        </xs:annotation>
+        <xs:attribute name="truststore-path" type="xs:string" use="required">
+            <xs:annotation>
+                <xs:documentation>
+                    TODO
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="keystore-path" type="xs:string" use="required">
+            <xs:annotation>
+                <xs:documentation>
+                    TODO
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="keystore-pass" type="xs:string" use="required">
+            <xs:annotation>
+                <xs:documentation>
+                    TODO
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="namespace" type="xs:string" use="required">
+            <xs:annotation>
+                <xs:documentation>
+                    TODO
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
+        <xs:attribute name="host-name" type="xs:string" use="required">
+            <xs:annotation>
+                <xs:documentation>
+                    TODO
+                </xs:documentation>
+            </xs:annotation>
+        </xs:attribute>
     </xs:complexType>
 </xs:schema>

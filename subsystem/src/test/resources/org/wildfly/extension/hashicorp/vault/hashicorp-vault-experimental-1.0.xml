@@ -3,4 +3,8 @@
   ~ SPDX-License-Identifier: Apache-2.0
   -->
 
-<subsystem xmlns="urn:wildfly:hashicorp-vault:experimental:1.0"/>
+<subsystem xmlns="urn:wildfly:hashicorp-vault:experimental:1.0">
+    <credential-store name="test-vault" 
+                      host-address="https://vault.example.com:8200"
+                      token="test-token-value" />
+</subsystem>
